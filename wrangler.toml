@@ -1,0 +1,22 @@
+# Lab Hub — student portal Worker
+#
+# This file is read by the "Deploy to Cloudflare" button. The KV binding
+# deliberately carries no `id`: Cloudflare creates a namespace on the
+# deploying account and writes the id back into their own copy of this file.
+#
+# 这个文件会被「Deploy to Cloudflare」按钮读取。KV 绑定故意不写 id：
+# Cloudflare 会在部署者自己的账号上新建一个命名空间，并把 id 写回他们那份配置。
+
+name = "lab-hub-student"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Weekly reports and to-dos live here. Nothing else is synced.
+# 学生的周报和待办存在这里，别的数据不会同步过来。
+[[kv_namespaces]]
+binding = "LAB"
+
+[vars]
+# The time zone that decides when "this week" starts (Monday 00:00 local).
+# Change this to your own. 决定「本周」从哪天开始的时区，请改成你自己的。
+TZ_NAME = "Europe/London"

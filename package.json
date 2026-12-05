@@ -1,0 +1,20 @@
+{
+  "name": "lab-hub-student",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Student portal Worker for Lab Hub: weekly reports, to-dos and read-only lab resources, reached by a per-student link.",
+  "license": "AGPL-3.0-or-later",
+  "cloudflare": {
+    "bindings": {
+      "LAB": {
+        "description": "Storage for students' weekly reports and to-dos. Cloudflare creates this for you — nothing to fill in. 存学生周报和待办的空间，Cloudflare 会自动创建，无需填写。"
+      },
+      "PI_KEY": {
+        "description": "The password that lets **only your copy of the app** write to this Worker. Generate one with `openssl rand -hex 32`, then paste the same value into the app under **Settings → Cloud sync**. 让**只有你的应用**能写入这个 Worker 的密码。用 `openssl rand -hex 32` 生成，然后把同一个值填进应用的**设置 → 云端同步**。"
+      },
+      "TZ_NAME": {
+        "description": "Time zone deciding when a reporting week starts, e.g. `Europe/London`, `Asia/Shanghai`. 决定周报的一周从何时开始的时区。"
+      }
+    }
+  }
+}
